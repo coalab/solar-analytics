@@ -4,8 +4,8 @@ body { margin: 0; font-family: "Pretendard", system-ui, sans-serif; color: #1f29
 .wrap, main { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 .hero h1 { margin: 0; font-size: 30px; }
 .hero p { margin: 8px 0 0; opacity: .85; }
-main { margin-top: -40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
-main:first-child { margin-top: 0; padding-top: 24px; }
+main { padding-top: 24px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+.hero + main { margin-top: -40px; padding-top: 0; }
 .card { background: #fff; border-radius: 16px; padding: 20px; margin: 0; box-shadow: 0 4px 16px rgba(15, 37, 71, .08); min-width: 0; }
 h2 { margin: 0 0 8px; font-size: 18px; }
 h2 small { margin-left: 8px; font-size: 13px; font-weight: 400; color: #6b7280; }
