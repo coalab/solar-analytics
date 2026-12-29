@@ -1,0 +1,8 @@
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #fff; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; }
+h2 { font-size: 18px; margin-top: 32px; }
+form { display: flex; gap: 8px; flex-wrap: wrap; }
+select, input, button { font: inherit; padding: 6px 10px; }
+svg { width: 100%; height: auto; margin-top: 12px; }
+.muted { color: #6b7280; font-size: 14px; }

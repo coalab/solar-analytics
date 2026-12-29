@@ -1,2 +1,27 @@
 # solar-analytics
-지역별·시간별 태양광 발전량 분석 웹
+
+지역별·시간별 태양광 발전량 분석 웹 (Next.js + TypeScript + Supabase)
+
+## 설정
+1. Supabase 프로젝트를 만들고 SQL Editor에서 `supabase/migrations/0001_regional_generation.sql` 실행
+2. 공공데이터포털에서 [지역별 시간별 태양광 발전량](https://www.data.go.kr/data/15103243/openapi.do) 활용신청
+3. `.env.example`을 `.env.local`로 복사해 값 입력 (인증키는 **Decoding** 키)
+4. 실행
+
+```bash
+npm install
+npm run collect -- 20261101   # 하루치로 먼저 확인
+npm run collect               # 최근 70일
+npm run dev
+```
+
+## 자동 수집
+`.github/workflows/collect.yml`이 매일 05:00(KST)에 실행됩니다.
+저장소 Settings → Secrets and variables → Actions에 `NEXT_PUBLIC_SUPABASE_URL`,
+`SUPABASE_SERVICE_ROLE_KEY`, `DATA_GO_KR_SERVICE_KEY`를 등록하세요.
+
+## 확인 필요
+- API 응답 필드명은 실제 호출로 아직 확인하지 못했습니다. 다르면 `npm run collect`가 실제 필드명을 출력하니
+  `src/lib/kpx.mjs`의 `FIELDS`를 고치면 됩니다.
+- 시간은 1~24시로 가정했습니다.
+- 자료는 몇 주 늦게 올라올 수 있습니다.
