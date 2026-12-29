@@ -46,14 +46,26 @@ export function parseBody(json) {
   };
 }
 
+// 연결이 끊기면 간격을 늘려가며 최대 3회 재시도한다.
+async function request(url, fetcher, retries = 3) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetcher(url);
+      return { res, text: await res.text() };
+    } catch (error) {
+      if (attempt >= retries) throw error;
+      await new Promise((done) => setTimeout(done, (attempt + 1) * 2000));
+    }
+  }
+}
+
 export async function fetchDay(serviceKey, ymd, fetcher = fetch) {
   const rows = [];
   for (let pageNo = 1; ; pageNo++) {
     const query = new URLSearchParams({
       serviceKey, pageNo: String(pageNo), numOfRows: "500", dataType: "json", tradeYmd: ymd,
     });
-    const res = await fetcher(`${ENDPOINT}?${query}`);
-    const text = await res.text();
+    const { res, text } = await request(`${ENDPOINT}?${query}`, fetcher);
     if (!res.ok || text.trimStart().startsWith("<")) {
       throw new Error(`API 호출 실패 (${res.status}): ${text.slice(0, 300)}`);
     }
