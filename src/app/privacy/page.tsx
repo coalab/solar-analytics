@@ -52,7 +52,7 @@ export default function Privacy() {
 
         <h2>10. 방침의 변경</h2>
         <p>내용이 바뀌면 이 페이지를 통해 알립니다.</p>
-        <p className="muted">시행일: 공개일에 기재 예정 (초안)</p>
+        <p className="muted">시행일: 2026년 12월 29일</p>
       </article>
     </main>
   );

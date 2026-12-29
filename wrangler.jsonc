@@ -1,0 +1,7 @@
+{
+  // next build가 만든 정적 파일(out/)을 Cloudflare Workers에서 서비스한다.
+  "name": "solar-analytics",
+  "compatibility_date": "2026-12-29",
+  "assets": { "directory": "./out", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "solar.coalab.co.kr", "custom_domain": true }]
+}
