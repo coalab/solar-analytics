@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="wrap">
+          <nav>
+            <Link href="/">발전량</Link>
+            <a href="/guide/">데이터 안내</a>
+            <a href="/about/">소개</a>
+            <a href="/privacy/">개인정보처리방침</a>
+          </nav>
+        </footer>
+      </body>
     </html>
   );
 }

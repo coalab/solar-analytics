@@ -15,6 +15,9 @@ npm run collect               # 최근 70일 중 저장되지 않은 날짜 (일
 npm run dev
 ```
 
+## 배포
+`npm run build`가 `out/`에 정적 파일을 만듭니다. `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`는 빌드할 때 환경변수로 넣어야 합니다.
+
 ## 자동 수집
 `.github/workflows/collect.yml`이 매일 05:00(KST)에 실행됩니다.
 저장소 Settings → Secrets and variables → Actions에 `NEXT_PUBLIC_SUPABASE_URL`,
