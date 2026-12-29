@@ -11,7 +11,7 @@
 ```bash
 npm install
 npm run collect -- 20261101   # 하루치로 먼저 확인
-npm run collect               # 최근 70일
+npm run collect               # 최근 70일 중 저장되지 않은 날짜 (일일 한도에 걸리면 다음 실행에서 이어짐)
 npm run dev
 ```
 
