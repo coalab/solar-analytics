@@ -33,19 +33,27 @@ function showDemo(abnormal) {
 }
 $("normal").addEventListener("click",()=>showDemo(false));
 $("abnormal").addEventListener("click",()=>showDemo(true));
-$("connection").addEventListener("submit",async event=>{
-  event.preventDefault(); const id=++serial;
+async function checkLive() {
+  const id=++serial;
   $("live").disabled=true;$("message").textContent="실제 Supabase 데이터를 조회하고 있습니다…";
   $("results").replaceChildren(); $("overall").textContent="점검 중"; $("latest").textContent="—"; $("count").textContent="—"; $("time").textContent="—"; $("mode").textContent="실제 데이터 조회 중"; $("export").disabled=true; report=null;
-  try {const data=await readService($("url").value.trim(),$("key").value.trim());if(id!==serial)return;
+  try {const {url,key}=await readConfig();const data=await readService(url,key);if(id!==serial)return;
     draw(evaluate(data),data,"실제 서비스 데이터");$("message").textContent="공개 읽기 데이터 조회가 완료되었습니다.";
   } catch(error) {if(id!==serial)return;
     // Do not show network exceptions which might include URL or key.
-    const reason=error instanceof Error && /^(Supabase 조회 실패 \(HTTP \d+\)|공개 anon 또는 publishable 키만 사용할 수 있습니다\.|https:\/\/프로젝트\.supabase\.co 형식의 프로젝트 URL만 입력하세요\.|데이터 응답 형식 오류|거래일 응답 오류|일별 조회 상한 초과: 부분 데이터를 평가하지 않습니다\.)$/.test(error.message) ? error.message : "연결 또는 응답 오류";
+    const reason=error instanceof Error && /^(서비스 연결 설정이 없습니다\.|Supabase 조회 실패 \(HTTP \d+\)|공개 anon 또는 publishable 키만 사용할 수 있습니다\.|https:\/\/프로젝트\.supabase\.co 형식의 프로젝트 URL만 입력하세요\.|데이터 응답 형식 오류|거래일 응답 오류|일별 조회 상한 초과: 부분 데이터를 평가하지 않습니다\.)$/.test(error.message) ? error.message : "연결 또는 응답 오류";
     draw(unavailable(reason),null,"실제 데이터 · 조회 실패");$("message").textContent=reason;
   } finally {if(id===serial)$("live").disabled=false;}
-});
+}
+async function readConfig() {
+  const response=await fetch("./config.json",{cache:"no-store"});
+  const config=response.ok?await response.json():{};
+  if(!config.url||!config.key) throw new Error("서비스 연결 설정이 없습니다.");
+  return config;
+}
+$("live").addEventListener("click",checkLive);
 $("export").addEventListener("click",()=>{
   if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="solar-monitoring-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+checkLive();
