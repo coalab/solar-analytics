@@ -93,6 +93,7 @@ export function PlaygroundSections({date,choice,ranking}:{date:string;choice:Reg
   const energy=mwhToKwh(choice.total);
   return (
     <>
+      <RegionalCompare date={date} choice={choice} ranking={ranking}/>
       <section>
         <h2 className={styles.heading}>🌈 {choice.region} 햇빛으로 즐기는 10가지 체험</h2>
         <p className={styles.note}>각 값은 같은 발전량 전체를 한 가지 활동에 사용한다고 가정한 별도 환산값입니다.</p>
@@ -105,7 +106,6 @@ export function PlaygroundSections({date,choice,ranking}:{date:string;choice:Reg
           </article>)}
         </div>
       </section>
-      <RegionalCompare date={date} choice={choice} ranking={ranking}/>
       <EnergyCart energy={energy}/>
       <details className={styles.panel}>
         <summary>계산 방법과 가정값</summary>
@@ -114,6 +114,14 @@ export function PlaygroundSections({date,choice,ranking}:{date:string;choice:Reg
       </details>
     </>
   );
+}
+
+/** 어느 지역이 몇 배 많은지 한 문장으로 */
+function verdict(a:Region,b:Region) {
+  const [win,lose]=a.total>=b.total?[a,b]:[b,a];
+  if (win.total===lose.total) return "두 지역의 발전량이 같아요.";
+  const gap=`${fmt(win.total-lose.total,1)} MWh`;
+  return lose.total>0?`🏆 ${win.region} 승! ${lose.region}의 ${fmt(win.total/lose.total,1)}배 (${gap} 더 많음)`:`🏆 ${win.region} 승! ${gap} 더 많음`;
 }
 
 function RegionalCompare({date,choice,ranking}:{date:string;choice:Region;ranking:Region[]}) {
@@ -125,7 +133,14 @@ function RegionalCompare({date,choice,ranking}:{date:string;choice:Region;rankin
   return <section className={styles.panel}>
     <h2>⚔️ 지역 햇빛 대결</h2>
     <label className={styles.compareLabel}>{choice.region}의 대결 상대 지역<select value={target} onChange={e=>setTarget(e.target.value)}>{others.map(r=><option key={r.region}>{r.region}</option>)}</select></label>
-    {other&&<div className={styles.duel}>{[choice,other].map(r=><div key={r.region} className={styles.duelItem}><b>{r.region}</b><strong>{fmt(r.total,3)} MWh</strong><span>🍜 라면 {fmt(countActivity(mwhToKwh(r.total),ramen),0)}개</span><small>{r.hours}/24시간 수집</small></div>)}</div>}
+    {other&&<>
+      <p className={styles.verdict}>{verdict(choice,other)}</p>
+      <div className={styles.duel}>{[choice,other].map(r=><div key={r.region} className={styles.duelItem}>
+        <b>{r.region}</b><strong>{fmt(r.total,1)} MWh</strong>
+        <div className={styles.duelBar} aria-hidden="true"><i style={{width:`${Math.max(0,100*r.total/(Math.max(choice.total,other.total)||1))}%`}}/></div>
+        <span>🍜 라면 {fmt(countActivity(mwhToKwh(r.total),ramen),0)}개</span><small>{r.hours}/24시간 수집</small>
+      </div>)}</div>
+    </>}
     <p className={styles.note}>{date} 동일 날짜의 수집 발전량을 비교합니다.</p>
   </section>;
 }
