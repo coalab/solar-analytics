@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { loadGeneration, type State } from "@/lib/generation";
 import Chart from "./Chart";
-import Compare from "./Compare";
+import CsvLoader, { type CsvData } from "./CsvLoader";
 import { PlaygroundSections } from "../playground/Playground";
 import { summarizeRegions } from "@/lib/playground.mjs";
 import styles from "../playground/playground.module.css";
@@ -14,6 +14,16 @@ export default function Dashboard() {
   const requestedDate = params.get("date") ?? "";
   const requestedRegion = params.get("region") ?? "";
   const [state, setState] = useState<State | null>(null);
+
+  // CSV 파일을 고르면 서버 데이터 대신 파일 내용을 보여 준다.
+  const [file, setFile] = useState<CsvData | null>(null);
+  const [fileDate, setFileDate] = useState("");
+  const [fileRegion, setFileRegion] = useState("");
+  const openFile = (next: CsvData | null) => {
+    setFile(next);
+    setFileDate("");
+    setFileRegion("");
+  };
 
   useEffect(() => {
     let stale = false;
@@ -26,12 +36,19 @@ export default function Dashboard() {
     if (state && location.hash === "#playground") document.getElementById("playground")?.scrollIntoView();
   }, [state]);
 
-  if (!state) return <p className="card">불러오는 중…</p>;
-  if ("notice" in state) return <p className="card">{state.notice}</p>;
-  const { date, data } = state;
+  const loader = <CsvLoader file={file} onChange={openFile} />;
+  if (!state && !file) return <p className="card">불러오는 중…</p>;
+  if (!file && state && "notice" in state) return <><p className="card">{state.notice}</p>{loader}</>;
+
+  const dates = file ? [...new Set(file.rows.map((r) => r.trade_date))].sort() : [];
+  const date = file ? (dates.includes(fileDate) ? fileDate : dates[dates.length - 1])
+    : state && "date" in state ? state.date : "";
+  const data = file ? file.rows.filter((r) => r.trade_date === date)
+    : state && "data" in state ? state.data : [];
 
   const regions = [...new Set(data.map((r) => r.region as string))].sort();
-  const region = regions.includes(requestedRegion) ? requestedRegion : regions[0];
+  const wanted = file ? fileRegion : requestedRegion;
+  const region = regions.includes(wanted) ? wanted : regions[0];
   const values = Array<number>(24).fill(0);
   for (const r of data) {
     if (r.region === region && r.hour >= 1 && r.hour <= 24) values[r.hour - 1] = Number(r.mwh);
@@ -52,15 +69,33 @@ export default function Dashboard() {
 
   return (
     <>
-        <form className="card filters">
-          <label>날짜<input type="date" name="date" defaultValue={date} /></label>
-          <label>지역
-            <select name="region" defaultValue={region} key={region}>
-              {regions.map((r) => <option key={r}>{r}</option>)}
-            </select>
-          </label>
-          <button>조회</button>
+        <form className="card filters" key={file ? "file" : "server"} onSubmit={file ? (e) => e.preventDefault() : undefined}>
+          {file ? (
+            <>
+              <label>날짜
+                <select value={date} onChange={(e) => setFileDate(e.target.value)}>
+                  {dates.map((d) => <option key={d}>{d}</option>)}
+                </select>
+              </label>
+              <label>지역
+                <select value={region} onChange={(e) => setFileRegion(e.target.value)}>
+                  {regions.map((r) => <option key={r}>{r}</option>)}
+                </select>
+              </label>
+            </>
+          ) : (
+            <>
+              <label>날짜<input type="date" name="date" defaultValue={date} /></label>
+              <label>지역
+                <select name="region" defaultValue={region} key={region}>
+                  {regions.map((r) => <option key={r}>{r}</option>)}
+                </select>
+              </label>
+              <button>조회</button>
+            </>
+          )}
         </form>
+        {loader}
         {region ? (
           <>
             <section className="stats">
@@ -81,7 +116,8 @@ export default function Dashboard() {
               <ol className="ranking">
                 {ranking.map(([name, sum]) => (
                   <li key={name} className={name === region ? "on" : undefined}>
-                    <a href={`?date=${date}&region=${encodeURIComponent(name)}`}>
+                    <a href={`?date=${date}&region=${encodeURIComponent(name)}`}
+                      onClick={file ? (e) => { e.preventDefault(); setFileRegion(name); } : undefined}>
                       <span>{name}</span>
                       <span className="track"><i style={{ width: `${Math.max(0, (sum / top) * 100)}%` }} /></span>
                       <b>{fmt(sum)}</b>
@@ -95,7 +131,6 @@ export default function Dashboard() {
                 <PlaygroundSections key={`${date}:${region}`} date={date} choice={playChoice} ranking={playRanking} />
               </div>
             )}
-            <Compare date={date} region={region} values={values} />
           </>
         ) : <p className="card">해당 날짜의 데이터가 없습니다.</p>}
     </>
