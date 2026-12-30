@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { loadGeneration, type State } from "@/lib/generation";
 import Chart from "./Chart";
 import Compare from "./Compare";
+import { PlaygroundSections } from "../playground/Playground";
+import { summarizeRegions } from "@/lib/playground.mjs";
+import styles from "../playground/playground.module.css";
 
 export default function Dashboard() {
   const params = useSearchParams();
@@ -18,6 +20,11 @@ export default function Dashboard() {
     loadGeneration(requestedDate).then((next) => { if (!stale) setState(next); });
     return () => { stale = true; };
   }, [requestedDate]);
+
+  // 데이터가 늦게 그려지므로, #playground 주소로 들어오면 로딩 뒤에 이동한다.
+  useEffect(() => {
+    if (state && location.hash === "#playground") document.getElementById("playground")?.scrollIntoView();
+  }, [state]);
 
   if (!state) return <p className="card">불러오는 중…</p>;
   if ("notice" in state) return <p className="card">{state.notice}</p>;
@@ -40,6 +47,9 @@ export default function Dashboard() {
   const all = ranking.reduce((a, [, v]) => a + v, 0);
   const rank = ranking.findIndex(([r]) => r === region) + 1;
 
+  const playRanking = summarizeRegions(data);
+  const playChoice = playRanking.find((r) => r.region === region);
+
   return (
     <>
         <form className="card filters">
@@ -59,9 +69,9 @@ export default function Dashboard() {
               <Stat label="시간 최대 발전량" value={fmt(peak)} unit="MWh" />
               <Stat label="지역 순위" value={String(rank)} unit={`위 / ${ranking.length}곳`} />
             </section>
-            <Link className="playground-entry" href={`/playground/?date=${date}&region=${encodeURIComponent(region)}`}>
-              <span>🌞 햇빛 놀이터</span><span>{region}의 발전량으로 무엇을 할 수 있을까요? →</span>
-            </Link>
+            <a className="playground-entry" href="#playground">
+              <span>🌞 햇빛 놀이터</span><span>{region}의 발전량으로 무엇을 할 수 있을까요? ↓</span>
+            </a>
             <section className="card">
               <h2>시간별 발전량 <small>{date} · {region}</small></h2>
               <Chart series={[{ name: "발전량(MWh)", color: "#f59e0b", values }]} />
@@ -80,6 +90,11 @@ export default function Dashboard() {
                 ))}
               </ol>
             </section>
+            {playChoice && (
+              <div id="playground" className={`playground-block ${styles.embedded}`}>
+                <PlaygroundSections key={`${date}:${region}`} date={date} choice={playChoice} ranking={playRanking} />
+              </div>
+            )}
             <Compare date={date} region={region} values={values} />
           </>
         ) : <p className="card">해당 날짜의 데이터가 없습니다.</p>}

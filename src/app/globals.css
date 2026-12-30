@@ -37,4 +37,5 @@ footer nav { display: flex; gap: 16px; flex-wrap: wrap; padding: 16px 0 32px; fo
 .playground-entry span:first-child { font-size:18px; font-weight:800; }
 .playground-entry span:last-child { font-size:14px; }
 .playground-entry:hover { background:#ffedb8; }
+.playground-block { display:flex; flex-direction:column; gap:16px; scroll-margin-top:16px; }
 .playground-hero-link { display:inline-block; margin-top:14px; padding:8px 15px; background:#fff4d6; border-radius:10px; color:#69532f; font-weight:700; text-decoration:none; }

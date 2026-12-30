@@ -82,6 +82,17 @@ function Experience({date,choice,ranking}:{date:string;choice:Region;ranking:Reg
         </div>
         <p className={styles.note}>자료가 일부 누락되면 순위가 달라질 수 있습니다. 발전량 순위는 설비 규모나 발전 효율 순위가 아닙니다.</p>
       </section>
+      <PlaygroundSections date={date} choice={choice} ranking={ranking}/>
+      <Link className={styles.back} href={`/?date=${encodeURIComponent(date)}&region=${encodeURIComponent(choice.region)}`}>← 같은 날짜·지역의 발전량 분석 보기</Link>
+    </>
+  );
+}
+
+/** 홈 화면과 놀이터 페이지가 함께 쓰는 체험 영역 */
+export function PlaygroundSections({date,choice,ranking}:{date:string;choice:Region;ranking:Region[]}) {
+  const energy=mwhToKwh(choice.total);
+  return (
+    <>
       <section>
         <h2 className={styles.heading}>🌈 {choice.region} 햇빛으로 즐기는 10가지 체험</h2>
         <p className={styles.note}>각 값은 같은 발전량 전체를 한 가지 활동에 사용한다고 가정한 별도 환산값입니다.</p>
@@ -101,7 +112,6 @@ function Experience({date,choice,ranking}:{date:string;choice:Region;ranking:Reg
         <p><b>발전량(kWh) = 실제 발전량(MWh) × 1,000</b></p>
         <p>가능한 횟수 = 발전량(kWh) ÷ 활동 1회 소비량(kWh). 실제 소비전력 및 충전 효율에 따라 달라집니다. 나무 흡수량 비교는 가정 배출계수를 적용한 교육용 비유이며 실제 탄소 감축량을 보장하지 않습니다.</p>
       </details>
-      <Link className={styles.back} href={`/?date=${encodeURIComponent(date)}&region=${encodeURIComponent(choice.region)}`}>← 같은 날짜·지역의 발전량 분석 보기</Link>
     </>
   );
 }
