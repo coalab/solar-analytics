@@ -124,7 +124,7 @@ function RegionalCompare({date,choice,ranking}:{date:string;choice:Region;rankin
   const ramen=activities[0];
   return <section className={styles.panel}>
     <h2>⚔️ 지역 햇빛 대결</h2>
-    <label className={styles.compareLabel}>비교할 지역<select value={target} onChange={e=>setTarget(e.target.value)}>{others.map(r=><option key={r.region}>{r.region}</option>)}</select></label>
+    <label className={styles.compareLabel}>{choice.region}의 대결 상대 지역<select value={target} onChange={e=>setTarget(e.target.value)}>{others.map(r=><option key={r.region}>{r.region}</option>)}</select></label>
     {other&&<div className={styles.duel}>{[choice,other].map(r=><div key={r.region} className={styles.duelItem}><b>{r.region}</b><strong>{fmt(r.total,3)} MWh</strong><span>🍜 라면 {fmt(countActivity(mwhToKwh(r.total),ramen),0)}개</span><small>{r.hours}/24시간 수집</small></div>)}</div>}
     <p className={styles.note}>{date} 동일 날짜의 수집 발전량을 비교합니다.</p>
   </section>;
