@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nunito:wght@700;800;900&display=swap');
+.shell { max-width:1180px; color:#3c5652; font-family:"Gowun Dodum","Malgun Gothic",sans-serif; gap:20px; padding-top:22px; }
+.hero { background:linear-gradient(115deg,#fff0c9 0%,#fff8e8 53%,#dff4e7 100%); border:1px solid #f1e3ba; border-radius:30px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:32px 38px; }
+.hero h1 { font:400 clamp(2.1rem,4.7vw,3.6rem)/1.12 "Jua","Malgun Gothic",sans-serif; margin:15px 0; color:#4b7162; letter-spacing:-.035em; }
+.hero p { margin:0; font-size:1.05rem; color:#526b61; max-width:540px; line-height:1.6; }
+.sun { flex:none; width:154px; height:154px; display:grid; place-items:center; font-size:96px; border-radius:50%; background:#ffe89c; box-shadow:0 0 0 14px #ffefc5; }
+.back { color:#467b68; font-weight:bold; text-decoration:none; font-size:.9rem; }
+.back:hover { text-decoration:underline; }
+.panel { background:#fff; border:1px solid #e0eae4; border-radius:22px; padding:20px; min-width:0; box-shadow:0 5px 20px #6b887a0d; }
+.panel h2,.heading { font:400 1.65rem/1.25 "Jua","Malgun Gothic",sans-serif; color:#456b5c; margin:0 0 8px; }
+.filters { display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
+.filters label,.compareLabel { display:flex; flex-direction:column; gap:5px; color:#526e62; font-size:.88rem; font-weight:bold; }
+.filters input,.filters select,.compareLabel select { border:1px solid #d6e3dc; border-radius:11px; }
+.shell button { background:#54896f; border:1px solid #54896f; color:white; padding:10px 15px; border-radius:11px; cursor:pointer; }
+.shell button:hover { background:#43755d; }
+.filters a { color:#467b68; text-decoration:underline; padding:8px 0; font-size:.9rem; }
+.summary { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.energy { background:#e5f5e9; border:1px solid #d4e9db; border-radius:22px; padding:23px; min-width:0; }
+.energy h2 { color:#4d7965; margin:7px 0; }
+.energy strong { display:block; font:900 clamp(1.8rem,4vw,3.2rem)/1.24 "Nunito","Jua",sans-serif; color:#307057; overflow-wrap:anywhere; }
+.energy strong small { font-size:1.15rem; }
+.energy p { margin:8px 0; font-weight:bold; overflow-wrap:anywhere; }
+.coverage { font-size:.85rem; color:#536b5c; }
+.chart { display:flex; align-items:flex-end; gap:4px; height:120px; border-bottom:1px solid #dbe5de; margin:12px 0 5px; }
+.bar,.missingBar { flex:1; min-width:1px; background:linear-gradient(#b9e4ca,#70b997); border-radius:5px 5px 0 0; }
+.missingBar { background:#d6dad8; }
+.chartAxis { display:flex; justify-content:space-between; color:#596f64; font-size:.8rem; }
+.note { font-size:.88rem; color:#64766d; line-height:1.5; margin:8px 0; }
+.regions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:15px 0 10px; }
+.region { display:flex; flex-direction:column; gap:7px; padding:11px; border:1px solid #e3eae6; border-radius:13px; background:#f9fcfa; color:#415a50; text-decoration:none; min-width:0; }
+.region:hover,.selected { background:#eaf7eb; border-color:#77b492; }
+.selected { outline:1px solid #77b492; }
+.regionLabel { display:flex; justify-content:space-between; align-items:start; gap:6px; font-size:.83rem; flex-wrap:wrap; }
+.region small { font-size:.75rem; color:#63766b; }
+.track { height:9px; background:#e1ebe4; overflow:hidden; border-radius:20px; }
+.track i { display:block; height:100%; background:#79b997; border-radius:20px; }
+.cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.activity { min-width:0; text-align:center; border-radius:20px; padding:16px 10px; background:var(--bg); border:1px solid var(--border); box-shadow:0 4px 0 var(--border); display:flex; flex-direction:column; align-items:center; gap:5px; }
+.icon { width:67px; height:67px; border-radius:23px; display:grid; place-items:center; background:#ffffffa0; font-size:43px; }
+.activity h3 { font:400 1.21rem/1.2 "Jua","Malgun Gothic",sans-serif; margin:6px 0 2px; }
+.activity strong { font:900 clamp(1.2rem,2.6vw,1.9rem)/1.15 "Nunito",sans-serif; color:var(--accent); overflow-wrap:anywhere; width:100%; }
+.activity b { font-size:.84rem; }.activity small { font-size:.73rem; color:#53655e; line-height:1.4; }
+.peach { --bg:#fff0df; --border:#f1d7bc; --accent:#935531; }
+.sky { --bg:#e6f0ff; --border:#cddcf3; --accent:#426995; }
+.mint { --bg:#e4f6e8; --border:#cce6d4; --accent:#3b7759; }
+.purple { --bg:#f0ebff; --border:#ddd4f7; --accent:#6a559f; }
+.pink { --bg:#ffecef; --border:#f1d2d9; --accent:#9b5370; }
+.yellow { --bg:#fff4d1; --border:#f1e0a8; --accent:#826323; }
+.duel { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+.duelItem { border-radius:14px; padding:15px; background:#f0eaff; display:flex; flex-direction:column; gap:5px; overflow-wrap:anywhere; }
+.duelItem:first-child { background:#e5f4e8; }
+.duelItem strong { font:800 1.5rem "Nunito",sans-serif; }.duelItem small { color:#5f7068; }
+.budget { display:flex; flex-direction:column; gap:7px; background:#f2eefe; border-radius:14px; padding:14px; margin-bottom:13px; color:#675990; }
+.budget strong { font:800 1.7rem "Nunito",sans-serif; overflow-wrap:anywhere; }
+.budget .track { background:#e2d9fa; }.budget .track i { background:#9c8acb; }
+.shell button.reset { background:#fff; color:#675990; border:1px solid #d9d0eb; }
+.notice { color:#a24f48; font-size:.9rem; }
+.cartList { margin:0; padding:0; list-style:none; }.cartList li { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid #eae8ef; padding:10px 0; }
+.source { color:#607269; font-size:.82rem; line-height:1.5; }
+.shell :focus-visible { outline:3px solid #54896f; outline-offset:3px; }
+@media(max-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.regions{grid-template-columns:repeat(2,minmax(0,1fr))}.sun{width:110px;height:110px;font-size:70px}.hero{padding:26px}}
+@media(max-width:580px){.hero{padding:20px;align-items:flex-start;gap:8px}.sun{width:54px;height:54px;font-size:35px;box-shadow:0 0 0 5px #ffefc5}.hero h1{font-size:2rem}.summary{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.regions{grid-template-columns:1fr}.duel{grid-template-columns:1fr}.shell{gap:16px}.activity small{font-size:.7rem}}

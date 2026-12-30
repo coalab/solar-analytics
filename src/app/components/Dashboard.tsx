@@ -2,30 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { createClient } from "@supabase/supabase-js";
+import Link from "next/link";
+import { loadGeneration, type State } from "@/lib/generation";
 import Chart from "./Chart";
 import Compare from "./Compare";
-
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const db = url && key ? createClient(url, key) : null;
-
-type Row = { region: string; hour: number; mwh: number };
-type State = { notice: string } | { date: string; data: Row[] };
-
-async function load(requested: string): Promise<State> {
-  if (!db) return { notice: "Supabase 설정이 필요합니다. README를 확인하세요." };
-  const table = () => db.from("regional_generation");
-  let date = /^\d{4}-\d{2}-\d{2}$/.test(requested) ? requested : "";
-  if (!date) {
-    const latest = await table().select("trade_date").order("trade_date", { ascending: false }).limit(1);
-    if (latest.error) return { notice: "데이터를 불러오지 못했습니다." };
-    date = latest.data[0]?.trade_date ?? "";
-  }
-  if (!date) return { notice: "아직 수집된 데이터가 없습니다." };
-  const { data, error } = await table().select("region,hour,mwh").eq("trade_date", date);
-  return error ? { notice: "데이터를 불러오지 못했습니다." } : { date, data: data as Row[] };
-}
 
 export default function Dashboard() {
   const params = useSearchParams();
@@ -35,7 +15,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     let stale = false;
-    load(requestedDate).then((next) => { if (!stale) setState(next); });
+    loadGeneration(requestedDate).then((next) => { if (!stale) setState(next); });
     return () => { stale = true; };
   }, [requestedDate]);
 
@@ -79,6 +59,9 @@ export default function Dashboard() {
               <Stat label="시간 최대 발전량" value={fmt(peak)} unit="MWh" />
               <Stat label="지역 순위" value={String(rank)} unit={`위 / ${ranking.length}곳`} />
             </section>
+            <Link className="playground-entry" href={`/playground/?date=${date}&region=${encodeURIComponent(region)}`}>
+              <span>🌞 햇빛 놀이터</span><span>{region}의 발전량으로 무엇을 할 수 있을까요? →</span>
+            </Link>
             <section className="card">
               <h2>시간별 발전량 <small>{date} · {region}</small></h2>
               <Chart series={[{ name: "발전량(MWh)", color: "#f59e0b", values }]} />

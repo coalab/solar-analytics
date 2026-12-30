@@ -31,3 +31,10 @@ article h2 { margin-top: 24px; }
 article p { line-height: 1.7; }
 a { color: #1e4b8f; }
 footer nav { display: flex; gap: 16px; flex-wrap: wrap; padding: 16px 0 32px; font-size: 14px; }
+
+/* 햇빛 놀이터 진입 링크만 추가 — 기존 대시보드 스타일 유지 */
+.playground-entry { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:17px 20px; border:1px solid #f1dca4; border-radius:16px; background:#fff4d6; color:#69532f; text-decoration:none; }
+.playground-entry span:first-child { font-size:18px; font-weight:800; }
+.playground-entry span:last-child { font-size:14px; }
+.playground-entry:hover { background:#ffedb8; }
+.playground-hero-link { display:inline-block; margin-top:14px; padding:8px 15px; background:#fff4d6; border-radius:10px; color:#69532f; font-weight:700; text-decoration:none; }
