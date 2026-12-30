@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Solar Analytics | 운영 모니터링</title>
+<link rel="stylesheet" href="./monitor.css">
+</head>
+<body>
+<header><div class="wrap"><p class="brand">SOLAR ANALYTICS</p><h1>서비스 운영 모니터링</h1><p>공공 발전량 데이터의 최신성·완전성·유효성을 점검합니다.</p></div></header>
+<main class="wrap">
+<section class="panel">
+  <h2>서비스 데이터 연결</h2>
+  <p class="hint">기존 Supabase의 공개 읽기 데이터만 조회합니다. URL과 anon / publishable 키를 입력하세요. 키는 저장하지 않습니다. Service role 키는 사용하지 마세요.</p>
+  <form id="connection" class="fields">
+    <label>Supabase URL<input type="url" id="url" placeholder="https://project.supabase.co" required></label>
+    <label>공개 API 키<input type="password" id="key" placeholder="anon 또는 publishable 키" autocomplete="off" required></label>
+    <button type="submit" id="live">실제 데이터 점검</button>
+  </form>
+  <div class="demo"><span>교육용 테스트:</span><button id="normal" class="secondary">정상 시나리오</button><button id="abnormal" class="secondary">비정상 시나리오</button></div>
+  <p id="message" role="status">실제 데이터에 연결하거나 테스트 시나리오를 선택하세요.</p>
+</section>
+<section aria-label="점검 요약" class="summary">
+  <div><span>종합 상태</span><strong id="overall">미점검</strong></div>
+  <div><span>최신 거래일</span><strong id="latest">—</strong></div>
+  <div><span>조회 데이터</span><strong id="count">—</strong></div>
+  <div><span>점검 시각 (KST)</span><strong id="time">—</strong></div>
+</section>
+<section><div class="section-heading"><h2>모니터링 결과</h2><span id="mode" class="mode">미점검</span></div><div id="results" class="cards"></div></section>
+<section class="panel foot"><h2>운영 시 유의사항</h2><p>공개 지연 허용 35일은 초기 운영 기준이며 실제 원본 공개 주기에 맞춰 조정할 수 있습니다. 누락 검사는 이전 7개 거래일의 지역 목록을 기준으로 합니다. 실제 원인 확인에는 GitHub Actions 수집 로그와 원본 데이터를 대조해야 합니다.</p><p>이 화면은 공개 데이터 기반의 관리자용 점검 화면이며 관리자 인증 기능은 제공하지 않습니다.</p><button class="secondary" id="export" disabled>점검 결과 JSON 저장</button></section>
+</main><script type="module" src="./app.mjs"></script>
+</body></html>
