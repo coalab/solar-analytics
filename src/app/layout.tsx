@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav>
             <Link href="/">발전량</Link>
             <Link href="/#playground">햇빛 놀이터</Link>
+            <a href="/ask/">질문하기</a>
             <a href="/guide/">데이터 안내</a>
             <a href="/about/">소개</a>
             <a href="/privacy/">개인정보처리방침</a>

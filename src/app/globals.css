@@ -39,3 +39,12 @@ footer nav { display: flex; gap: 16px; flex-wrap: wrap; padding: 16px 0 32px; fo
 .playground-entry:hover { background:#ffedb8; }
 .playground-block { display:flex; flex-direction:column; gap:16px; scroll-margin-top:16px; }
 .playground-hero-link { display:inline-block; margin-top:14px; padding:8px 15px; background:#fff4d6; border-radius:10px; color:#69532f; font-weight:700; text-decoration:none; }
+
+/* 질문하기 */
+.ask-title { margin: 0; font-size: 24px; }
+.ask-form { display: flex; gap: 8px; }
+.ask-form input { flex: 1; min-width: 0; }
+.ask-form button { white-space: nowrap; }
+.ask-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ask-examples button { background: #fff4d6; border-color: #f1dca4; color: #69532f; font-size: 14px; padding: 6px 12px; text-align: left; }
+.ask-results { display: flex; flex-direction: column; gap: 16px; }
